@@ -51,7 +51,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 ## Benchmark Results
 
-Simulated across all **3,209** target answers using the optimal opening guess **`roate`**. On average, the simulation takes about 90s to complete:
+Simulated across all **3,209** target answers using the highest-ranked opening guess **`roate`**:
 
 | Metric | Result |
 | :--- | :--- |
