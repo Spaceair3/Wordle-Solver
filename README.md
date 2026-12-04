@@ -1,0 +1,86 @@
+# Wordle Solver
+
+An interactive Python CLI Wordle solver, full-dictionary simulator, and automated NYT word pool scraper powered by NumPy.
+
+---
+
+## Features
+
+* **Interactive Live Solver (`g`):** Ranks the top 5 optimal guesses on every turn alongside their exact **Mean Words Eliminated**, handles tied ranks cleanly, and lets you select a recommendation by reference number or enter any custom 5-letter guess you played.
+* **Full-Dictionary Simulator (`s`):** Benchmarks the solver across all **3,209** possible target answers and exports a full JSON report (`WordleSimulationResults.json`) with guess distributions and step-by-step logs.
+* **Automated NYT Data Fetcher:** Scrapes the latest valid guess and target answer pools from NYT and compiles a fast base-3 lookup matrix (`FeedbackMatrix.npy`) for instant evaluation.
+* **Trap-Breaking Strategy:** Evaluates all 14,855 valid guesses on every turn rather than restricting moves to remaining answers, allowing tactical "burner" words (such as `gowfs` or `pulis`) to resolve dense rhyme traps without running out of guesses.
+
+---
+
+## Setup & Usage
+
+1. **Install NumPy** (the only external dependency):
+   ```bash
+   pip install numpy
+   ```
+
+2. **Run the solver**:
+   ```bash
+   python WordleSolver.py
+   ```
+   * Enter **`g`** for **Game Mode** to solve a live puzzle. Input tile feedback as a 5-character string using `c` (correct/green), `p` (present/yellow), and `a` (absent/grey)—for example, `aaapc`.
+   * Enter **`s`** for **Simulation Mode** to simulate all 3,209 answers and save detailed results to `WordleSimulationResults.json`.
+
+3. *(Optional)* **Refresh Word Pools & Feedback Matrix**:
+   The repository comes pre-populated with `WordleGuessPool.json`, `WordleAnswerPool.json`, and `FeedbackMatrix.npy`. To fetch fresh lists and rebuild the matrix:
+   ```bash
+   python FetchWordleData.py
+   ```
+
+---
+
+## How It Works
+
+1. **Expected Pool Reduction ($\sum c_i^2$ Minimization):**
+   On each turn, every valid 5-letter guess (`14,855` words) is scored against all remaining possible answers by grouping outcomes into the 243 possible feedback buckets. Minimizing the sum of squared bucket sizes ($\sum c_i^2$) maximizes the **mean number of words eliminated** on the next turn.
+2. **Exact Integer Tie-Breaking:**
+   Ties in expected elimination are resolved lexicographically using integer bucket counts without floating-point epsilon hacks:
+   * **Tier 1:** Currently possible answers (for an immediate winning chance)
+   * **Tier 2:** Words in the original target answer pool
+   * **Tier 3:** All other valid 5-letter guesses
+3. **Base-3 Feedback Matrix (`FeedbackMatrix.npy`):**
+   All `14,855 × 3,209` feedback patterns are pre-encoded as base-3 integers (`0`–`242`, stored as `uint8`), allowing vectorized NumPy `bincount` operations to score all 14,855 candidates simultaneously in milliseconds.
+
+---
+
+## Benchmark Results
+
+Simulated across all **3,209** target answers using the optimal opening guess **`roate`**. On average, the simulation takes about 90s to complete:
+
+| Metric | Result |
+| :--- | :--- |
+| **Opening Guess** | `roate` |
+| **Total Answers Tested** | 3,209 |
+| **Total Guesses Considered** | 14,855 |
+| **Mean Guesses** | **3.6447** |
+| **Win Rate (≤ 6 Guesses)** | **100.00%** |
+| **Losses (> 6 Guesses)** | **0** |
+
+### Guess Distribution
+
+| Guesses | Words Solved | Percentage |
+| :---: | :---: | :---: |
+| **1** | 0 | 0.00% |
+| **2** | 58 | 1.81% |
+| **3** | 1,224 | 38.14% |
+| **4** | 1,731 | 53.94% |
+| **5** | 192 | 5.98% |
+| **6** | 4 | 0.12% |
+| **> 6** | **0** | **0.00%** |
+
+---
+
+## Project Structure
+
+* **`WordleSolver.py`** — Interactive CLI solver (`g`) and full-dictionary simulator (`s`).
+* **`FetchWordleData.py`** — Fetches guess/answer pools and builds `FeedbackMatrix.npy`.
+* **`WordleGuessPool.json`** — Complete list of 14,855 valid Wordle guesses.
+* **`WordleAnswerPool.json`** — Curated pool of 3,209 target solutions.
+* **`FeedbackMatrix.npy`** — Precomputed `(14855, 3209)` `uint8` lookup table of encoded feedback patterns.
+* **`WordleSimulationResults.json`** — Full JSON breakdown of benchmark stats and step-by-step game logs.
