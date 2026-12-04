@@ -45,13 +45,13 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
    * **Tier 2:** Words in the original target answer pool
    * **Tier 3:** All other valid 5-letter guesses
 3. **Base-3 Feedback Matrix (`FeedbackMatrix.npy`):**
-   All `14,855 × 3,209` feedback patterns are pre-encoded as base-3 integers (`0`–`242`, stored as `uint8`), allowing vectorized NumPy `bincount` operations to score all 14,855 candidates simultaneously in milliseconds.
+   All `14,855 × 3,209` feedback patterns are pre-encoded as base-3 integers (`0`–`242`, stored as `uint8`), allowing vectorized NumPy `bincount` operations to score all 14,855 candidates efficiently.
 
 ---
 
-## Benchmark Results
+## Benchmark Results (based on data as of Dec 2026)
 
-Simulated across all **3,209** target answers using the highest-ranked opening guess **`roate`**:
+Simulated across all **3,209** target answers using the highest-ranked opening guess **`roate`**. These results can be obtained from running `WordleSolver` and entering `s` (for simulate) when first prompted:
 
 | Metric | Result |
 | :--- | :--- |
