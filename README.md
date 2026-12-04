@@ -6,7 +6,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 ## Features
 
-* **Interactive Live Solver (`g`):** Ranks the top 5 optimal guesses on every turn alongside their exact **Mean Words Eliminated**, handles tied ranks cleanly, and lets you select a recommendation by reference number or enter any custom 5-letter guess you played.
+* **Interactive Live Solver (`g`):** Ranks the top five recommended guesses on every turn alongside their exact **Mean Words Eliminated**, handles tied ranks cleanly, and lets you select a recommendation by reference number or enter any custom 5-letter guess you played.
 * **Full-Dictionary Simulator (`s`):** Benchmarks the solver across all **3,209** possible target answers and exports a full JSON report (`WordleSimulationResults.json`) with guess distributions and step-by-step logs.
 * **Automated NYT Data Fetcher:** Scrapes the latest valid guess and target answer pools from NYT and compiles a fast base-3 lookup matrix (`FeedbackMatrix.npy`) for instant evaluation.
 * **Trap-Breaking Strategy:** Evaluates all 14,855 valid guesses on every turn rather than restricting moves to remaining answers, allowing tactical "burner" words (such as `gowfs` or `pulis`) to resolve dense rhyme traps without running out of guesses.
@@ -22,7 +22,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 2. **Run the solver**:
    ```bash
-   python WordleSolver.py
+   python WordleSolver/WordleSolver.py
    ```
    * Enter **`g`** for **Game Mode** to solve a live puzzle. Input tile feedback as a 5-character string using `c` (correct/green), `p` (present/yellow), and `a` (absent/grey)—for example, `aaapc`.
    * Enter **`s`** for **Simulation Mode** to simulate all 3,209 answers and save detailed results to `WordleSimulationResults.json`.
@@ -30,7 +30,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 3. *(Optional)* **Refresh Word Pools & Feedback Matrix**:
    The repository comes pre-populated with `WordleGuessPool.json`, `WordleAnswerPool.json`, and `FeedbackMatrix.npy`. To fetch fresh lists and rebuild the matrix:
    ```bash
-   python FetchWordleData.py
+   python WordleSolver/FetchWordleData.py
    ```
 
 ---
