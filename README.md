@@ -39,6 +39,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 1.**Comparing Potential Guesses**
    Potential guesses are compared using the **Mean Words Eliminated** metric. Guesses with a higher **Mean Words Eliminated** are selected for recommendation as they can be expected to more consistently eliminate a larger portion of the remaining possible answers.
+
 2. **Calculating and Maximizing the Mean Words Eliminated:**
    On each turn, all $N$ remaining possible answers are grouped into $243$ possible feedback buckets. Letting $c_i$ denote the size of bucket $i$ for $i \in \{0, 1, \dots, 242\}$, the probability of landing in bucket $i$ (assuming each answer is equally likely) is $p_i = \frac{c_i}{N}$. The expected number of remaining answers after the guess is therefore:
 
