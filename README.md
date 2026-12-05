@@ -9,7 +9,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 * **Interactive Live Solver (`g`):** Ranks the top five recommended guesses on every turn alongside their exact **Mean Words Eliminated**, handles tied ranks cleanly, and lets you select a recommendation by reference number or enter any custom 5-letter guess you played.
 * **Full-Dictionary Simulator (`s`):** Benchmarks the solver across all possible target answers and exports a full JSON report (`WordleSimulationResults.json`) with guess distributions and step-by-step logs.
 * **Automated NYT Data Fetcher:** Scrapes the latest valid guess and target answer pools from NYT and compiles a fast base-3 lookup matrix (`FeedbackMatrix.npy`) for instant evaluation.
-* **Trap-Breaking Strategy:** Evaluates all valid guesses on every turn rather than restricting moves to remaining answers, allowing tactical "burner" words (such as `gowfs` or `pulis`) to resolve dense rhyme traps without running out of guesses.
+* **Trap-Breaking Strategy:** Evaluates all valid guesses on every turn rather than restricting moves to remaining answers, allowing tactical "burner" words to resolve dense rhyme traps without running out of guesses.
 
 ---
 
