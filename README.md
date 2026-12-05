@@ -37,19 +37,21 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 ## How It Works
 
-1. **Maximizing the Mean Words Eliminated:**
-   On each turn, every valid 5-letter guess (`14,855` words) is evaluated against all $N$ remaining possible answers by grouping them into $243$ possible feedback buckets. Letting $c_i$ denote the size of bucket $i$ for $i \in \{0, 1, \dots, 242\}$, the probability of landing in bucket $i$ (assuming each answer is equally likely) is $p_i = \frac{c_i}{N}$. The expected number of remaining answers after the guess is therefore:
+1.**Comparing Potential Guesses**
+   Potential guesses are compared using the **Mean Words Eliminated** metric. Guesses with a higher **Mean Words Eliminated** are selected for recommendation as they can be expected to more consistently eliminate a larger portion of the remaining possible answers.
+2. **Calculating and Maximizing the Mean Words Eliminated:**
+   On each turn, all $N$ remaining possible answers are grouped into $243$ possible feedback buckets. Letting $c_i$ denote the size of bucket $i$ for $i \in \{0, 1, \dots, 242\}$, the probability of landing in bucket $i$ (assuming each answer is equally likely) is $p_i = \frac{c_i}{N}$. The expected number of remaining answers after the guess is therefore:
 
    $$\sum_{i=0}^{242} c_i p_i = \sum_{i=0}^{242} \frac{c_i^2}{N}$$
 
    Subtracting this from $N$ gives the **Mean Words Eliminated** ($N - \sum_{i=0}^{242} \frac{c_i^2}{N}$); thus, the **Mean Words Eliminated** can be maximized by minimizing $\sum_{i=0}^{242} c_i^2$.
 
-2. **Exact Integer Tie-Breaking:**
+3. **Exact Integer Tie-Breaking:**
    Ties in expected elimination are resolved lexicographically using integer bucket counts without floating-point epsilon hacks:
    * **Tier 1:** Currently possible answers (for an immediate winning chance)
    * **Tier 2:** Words in the original target answer pool
    * **Tier 3:** All other valid 5-letter guesses
-3. **Base-3 Feedback Matrix (`FeedbackMatrix.npy`):**
+4. **Base-3 Feedback Matrix (`FeedbackMatrix.npy`):**
    All `14,855 × 3,209` feedback patterns are pre-encoded as base-3 integers (`0`–`242`, stored as `uint8`), allowing vectorized NumPy `bincount` operations to score all 14,855 candidates efficiently.
 
 ---
