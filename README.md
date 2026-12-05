@@ -55,10 +55,10 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
    
    If ties still exist after this resolution, recommendations are made based on the lexicographical ordering of the tied guesses.
 4. **Feedback Precomputation and Optimisation:**
-   Because the valid guess pool (`14,855` words) and target answer pool (`3,209` words) are fixed, every `(guess, answer)` pair always produces the exact same feedback pattern. Rather than recomputing string comparisons on every turn, `FetchWordleData.py` precomputes all `14,855 × 3,209` outcomes once and stores them in `FeedbackMatrix.npy`:
+   Because the valid guess pool  and target answer pool are fixed, every `(guess, answer)` pair always produces the exact same feedback pattern. Rather than recomputing string comparisons on every turn, `FetchWordleData.py` precomputes all outcomes once and stores them in `FeedbackMatrix.npy`:
    * **Base-3 Encoding (`0`–`242`):** Each 5-tile feedback string is mapped to a unique 5-digit base-3 integer using `0` for absent/grey (`a`), `1` for present/yellow (`p`), and `2` for correct/green (`c`)—for example, `aaaaa` $\rightarrow 0$ and `ccccc` $\rightarrow 242$.
-   * **Compact Memory Footprint (`uint8`):** Since every encoded ID fits within a single byte (`0`–`255`), the entire `47.6 million`-entry lookup table occupies only **~47.6 MB** on disk and in RAM.
-   * **Vectorized Bucket Counting:** During gameplay and simulation, filtering remaining candidates becomes a single boolean array slice (`row == target_id`), and scoring all `14,855` candidates uses vectorized NumPy sorting and `bincount` operations in C rather than nested Python loops.
+   * **Compact Memory Footprint (`uint8`):** Since every encoded ID fits within a single byte (`0`–`255`), the entire lookup table occupies minimal space on disk and in RAM.
+   * **Vectorized Bucket Counting:** During gameplay and simulation, filtering remaining candidates becomes a single boolean array slice (`row == target_id`), and scoring all candidates uses vectorized NumPy sorting and `bincount` operations in C rather than nested Python loops.
 
 
 ---
