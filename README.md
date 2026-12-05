@@ -1,4 +1,4 @@
-# Wordle Solver
+# Wordle Solver expor
 
 An interactive Python CLI Wordle solver, full-dictionary simulator, and automated NYT word pool scraper powered by NumPy.
 
@@ -7,9 +7,9 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 ## Features
 
 * **Interactive Live Solver (`g`):** Ranks the top five recommended guesses on every turn alongside their exact **Mean Words Eliminated**, handles tied ranks cleanly, and lets you select a recommendation by reference number or enter any custom 5-letter guess you played.
-* **Full-Dictionary Simulator (`s`):** Benchmarks the solver across all **3,209** possible target answers and exports a full JSON report (`WordleSimulationResults.json`) with guess distributions and step-by-step logs.
+* **Full-Dictionary Simulator (`s`):** Benchmarks the solver across all possible target answers and exports a full JSON report (`WordleSimulationResults.json`) with guess distributions and step-by-step logs.
 * **Automated NYT Data Fetcher:** Scrapes the latest valid guess and target answer pools from NYT and compiles a fast base-3 lookup matrix (`FeedbackMatrix.npy`) for instant evaluation.
-* **Trap-Breaking Strategy:** Evaluates all 14,855 valid guesses on every turn rather than restricting moves to remaining answers, allowing tactical "burner" words (such as `gowfs` or `pulis`) to resolve dense rhyme traps without running out of guesses.
+* **Trap-Breaking Strategy:** Evaluates all valid guesses on every turn rather than restricting moves to remaining answers, allowing tactical "burner" words (such as `gowfs` or `pulis`) to resolve dense rhyme traps without running out of guesses.
 
 ---
 
@@ -94,7 +94,7 @@ These results can be obtained from running `WordleSolver.py` and entering `s` (f
 
 * **`WordleSolver.py`** — Interactive CLI solver (`g`) and full-dictionary simulator (`s`).
 * **`FetchWordleData.py`** — Fetches guess/answer pools and builds `FeedbackMatrix.npy`.
-* **`WordleGuessPool.json`** — Complete list of 14,855 valid Wordle guesses.
-* **`WordleAnswerPool.json`** — Curated pool of 3,209 target solutions.
+* **`WordleGuessPool.json`** — Complete list of valid Wordle guesses.
+* **`WordleAnswerPool.json`** — Curated pool of valid Wordle answers.
 * **`FeedbackMatrix.npy`** — Precomputed `(14855, 3209)` `uint8` lookup table of encoded feedback patterns.
 * **`WordleSimulationResults.json`** — Full JSON breakdown of benchmark stats and step-by-step game logs.
