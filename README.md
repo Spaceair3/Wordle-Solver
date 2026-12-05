@@ -37,7 +37,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 ## How It Works
 
-1. **Comparing Potential Guesses**
+1. **Comparing Potential Guesses:**
    Potential guesses are compared using the **Mean Words Eliminated** metric. Guesses with a higher **Mean Words Eliminated** are selected for recommendation as they can be expected to more consistently eliminate a larger portion of the remaining possible answers.
 
 2. **Calculating and Maximizing the Mean Words Eliminated:**
