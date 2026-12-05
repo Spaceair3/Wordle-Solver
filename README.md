@@ -48,7 +48,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
    Subtracting this from $N$ gives the **Mean Words Eliminated** ($N - \sum_{i=0}^{242} \frac{c_i^2}{N}$), which can be maximized by minimizing the value of $\sum_{i=0}^{242} c_i^2$, or the sum of the squared bucket sizes.
 
 3. **Exact Integer Tie-Breaking:**
-   Ties in expected elimination are resolved lexicographically using integer bucket counts without floating-point epsilon hacks:
+   Ties in **Mean Words Eliminated** are resolved lexicographically using integer bucket counts without floating-point epsilon hacks:
    * **Tier 1:** Currently possible answers (for an immediate winning chance)
    * **Tier 2:** Words in the original target answer pool
    * **Tier 3:** All other valid 5-letter guesses
