@@ -52,6 +52,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
    * **Tier 1 (Highest Priority):** Currently possible answers (for an immediate winning chance)
    * **Tier 2 (Higher Priority):** Words in the original target answer pool
    * **Tier 3 (Lowest Priority):** All other valid 5-letter guesses
+   
    If ties still exist after this resolution, recommendations are made based on the lexicographical ordering of the tied guesses.
 4. **Base-3 Feedback Matrix (`FeedbackMatrix.npy`):**
    All `14,855 × 3,209` feedback patterns are pre-encoded as base-3 integers (`0`–`242`, stored as `uint8`), allowing vectorized NumPy `bincount` operations to score all 14,855 candidates efficiently.
