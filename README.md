@@ -1,4 +1,4 @@
-# Wordle Solver expor
+# Wordle Solver
 
 An interactive Python CLI Wordle solver, full-dictionary simulator, and automated NYT word pool scraper powered by NumPy.
 
@@ -96,5 +96,5 @@ These results can be obtained from running `WordleSolver.py` and entering `s` (f
 * **`FetchWordleData.py`** — Fetches guess/answer pools and builds `FeedbackMatrix.npy`.
 * **`WordleGuessPool.json`** — Complete list of valid Wordle guesses.
 * **`WordleAnswerPool.json`** — Curated pool of valid Wordle answers.
-* **`FeedbackMatrix.npy`** — Precomputed `(14855, 3209)` `uint8` lookup table of encoded feedback patterns.
+* **`FeedbackMatrix.npy`** — Precomputed `uint8` lookup table of encoded feedback patterns.
 * **`WordleSimulationResults.json`** — Full JSON breakdown of benchmark stats and step-by-step game logs.
