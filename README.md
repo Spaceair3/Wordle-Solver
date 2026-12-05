@@ -42,7 +42,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
    $$\sum_{i=0}^{242} c_i p_i = \sum_{i=0}^{242} \frac{c_i^2}{N}$$
 
-   Subtracting this from $N$ gives the **Mean Words Eliminated** ($N - \sum_{i=0}^{242} \frac{c_i^2}{N}$), so minimizing $\sum c_i^2$ maximizes expected pool reduction.
+   Subtracting this from $N$ gives the **Mean Words Eliminated** ($N - \sum_{i=0}^{242} \frac{c_i^2}{N}$), so minimizing $\sum c_i^2$ maximizes the **Expected Pool Reduction**.
 
 2. **Exact Integer Tie-Breaking:**
    Ties in expected elimination are resolved lexicographically using integer bucket counts without floating-point epsilon hacks:
