@@ -25,7 +25,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
    python WordleSolver/WordleSolver.py
    ```
    * Enter **`g`** for **Game Mode** to solve a live puzzle. Input tile feedback as a 5-character string using `c` (correct/green), `p` (present/yellow), and `a` (absent/grey)—for example, `aaapc`.
-   * Enter **`s`** for **Simulation Mode** to simulate all 3,209 answers and save detailed results to `WordleSimulationResults.json`.
+   * Enter **`s`** for **Simulation Mode** to simulate all answers and save detailed results to `WordleSimulationResults.json`.
 
 3. *(Optional)* **Refresh Word Pools & Feedback Matrix**:
    The repository comes pre-populated with `WordleGuessPool.json`, `WordleAnswerPool.json`, and `FeedbackMatrix.npy`. To fetch fresh lists and rebuild the matrix:
