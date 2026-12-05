@@ -37,7 +37,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 ## How It Works
 
-1. **Expected Pool Reduction:**
+1. **Maximizing the Expected Pool Reduction:**
    On each turn, every valid 5-letter guess (`14,855` words) is evaluated against all $N$ remaining possible answers by grouping them into $243$ possible feedback buckets. Letting $c_i$ denote the size of bucket $i$ for $i \in \{0, 1, \dots, 242\}$, the probability of landing in bucket $i$ (assuming each answer is equally likely) is $p_i = \frac{c_i}{N}$. The expected number of remaining answers after the guess is therefore:
 
    $$\sum_{i=0}^{242} c_i p_i = \sum_{i=0}^{242} \frac{c_i^2}{N}$$
