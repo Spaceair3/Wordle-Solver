@@ -65,7 +65,7 @@ An interactive Python CLI Wordle solver, full-dictionary simulator, and automate
 
 ## Benchmark Results (based on data as of Dec 2026)
 
-Simulated across all **3,209** target answers using the highest-ranked opening guess **`roate`**. These results can be obtained from running `WordleSolver` and entering `s` (for simulate) when first prompted:
+These results can be obtained from running `WordleSolver.py` and entering `s` (for simulate) when first prompted:
 
 | Metric | Result |
 | :--- | :--- |
