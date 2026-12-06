@@ -29,7 +29,7 @@ def fetch_content(url):
 
 
 def fetch_guess_pool():
-    wordle_url = "https://nytimes.com"
+    wordle_url = "https://www.nytimes.com/games/wordle/index.html"
     try:
         html = fetch_content(wordle_url)
         scripts = findall(r'<script[^>]+src=["\']([^"\']+\.js[^"\']*)["\']', html)
@@ -63,7 +63,7 @@ def fetch_answer_pool(guess_pool=None):
             guess_pool = load(f)
 
     guess_set = set(guess_pool)
-    bot_url = "https://nytimes.com"
+    bot_url = "https://www.nytimes.com/interactive/2022/upshot/wordle-bot.html"
     pattern = r'\{(?:\s*["\']?[a-z]{5}["\']?\s*:\s*\[\s*["\'][^"\']*["\']\s*,\s*\d+\s*\]\s*,){2000,}\s*["\']?[a-z]{5}["\']?\s*:\s*\[\s*["\'][^"\']*["\']\s*,\s*\d+\s*\]\s*\}'
 
     try:
@@ -130,7 +130,7 @@ def build_feedback_matrix(guess_pool, answer_pool):
         matrix[g_idx] = fb @ POWERS_OF_3
 
     np.save(CURRENT_DIR / "FeedbackMatrix.npy", matrix)
-    print(f"Saved feedback matrix {matrix.shape} to 'Feedback Matrix.npy'")
+    print(f"Saved feedback matrix {matrix.shape} to 'FeedbackMatrix.npy'")
 
 guess_pool = fetch_guess_pool()
 answer_pool = fetch_answer_pool(guess_pool)
